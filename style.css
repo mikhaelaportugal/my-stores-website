@@ -1,0 +1,133 @@
+:root {
+  --bg: #edf0da;
+  --card: #ffa8a9;
+  --accent: #f786aa;
+  --heading: #a14a76;
+  --text: #333333;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: url("images/y2kpattern.png");
+  background-size: 200px;
+  background-repeat: repeat;
+  color: var(--text);
+  font-family: "Nunito Sans", sans-serif;
+}
+
+h1 {
+  color: var(--text);
+  font-family: "Nunito", sans-serif;
+  text-align: center;
+  font-size: 3rem;
+  text-shadow: 3px 3px 0 var(--bg);
+}
+
+.store-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+  border: 3px solid white;
+  box-shadow: 6px 6px 0 var(--heading);
+  transition: transform 0.2s;
+  text-align: center;
+}
+
+.store-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.button {
+  background: var(--accent);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  display: inline-block;
+  margin: 6px 3px 0 3px;
+}
+
+.button:hover {
+  background: var(--heading);
+  color: white;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.visit {
+  background: var(--heading);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.visit:hover {
+  background: var(--text);
+  color: white;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--heading);
+}
+
+.store-image {
+  width: 150px;
+  height: 180px;
+  object-fit: contain;
+  transition: transform 0.2s;
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+.store-image:hover {
+  transform: scale(1.3);
+}
+
+.store-image:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 800px) {
+  .store-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+body {
+  cursor: url("images/heartcursor.png"), auto;
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-image {
+    animation: none;
+  }
+}
